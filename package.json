@@ -1,0 +1,35 @@
+{
+  "name": "syntax-highlight-js",
+  "version": "1.0.0",
+  "description": "Minimal syntax highlighting without dependencies, a tiny alternative to Prism for demo pages and docs.",
+  "browser": "./src/SyntaxHighlight.js",
+  "type": "module",
+  "exports": {
+    ".": "./src/SyntaxHighlight.js",
+    "./syntax-highlight.css": "./src/syntax-highlight.css",
+    "./src/*": "./src/*"
+  },
+  "scripts": {
+    "test": "teevi"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shaack/syntax-highlight-js.git"
+  },
+  "keywords": [
+    "syntax highlighting",
+    "highlight",
+    "code",
+    "prism",
+    "ES6"
+  ],
+  "author": "Stefan Haack (https://shaack.com)",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/shaack/syntax-highlight-js/issues"
+  },
+  "homepage": "https://shaack.com/en/open-source-components",
+  "devDependencies": {
+    "teevi": "^2.7.1"
+  }
+}

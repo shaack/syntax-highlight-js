@@ -1,0 +1,36 @@
+/* syntax-highlight-js, https://github.com/shaack/syntax-highlight-js
+   Colors (Tomorrow Night) for SyntaxHighlight.js. Override the variables to theme it. */
+pre:has(> code[class*="language-"]) {
+    --hl-bg: #2d2d2d;
+    --hl-fg: #ccc;
+    --hl-comment: #999;
+    --hl-keyword: #cc99cd;
+    --hl-string: #7ec699;
+    --hl-number: #f08d49;
+    --hl-function: #6196cc;
+    --hl-class: #f8c555;
+    --hl-variable: #67cdcc;
+    --hl-tag: #e2777a;
+    background: var(--hl-bg);
+    color: var(--hl-fg);
+    padding: 1em;
+    overflow: auto;
+    line-height: 1.5;
+    tab-size: 4;
+}
+pre > code[class*="language-"] {
+    color: inherit;
+    white-space: pre;
+    word-break: normal;
+    word-wrap: normal;
+    hyphens: none;
+}
+.hl-comment { color: var(--hl-comment); }
+.hl-keyword, .hl-selector { color: var(--hl-keyword); }
+.hl-string { color: var(--hl-string); }
+.hl-number { color: var(--hl-number); }
+.hl-function { color: var(--hl-function); }
+.hl-class, .hl-property { color: var(--hl-class); }
+.hl-variable, .hl-url { color: var(--hl-variable); }
+.hl-tag, .hl-attr { color: var(--hl-tag); }
+.hl-bold { font-weight: 700; }

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>syntax-highlight-js tests</title>
+    <style>
+        body { font-family: sans-serif; padding: 1rem; }
+        #fixture { position: absolute; left: -10000px; top: -10000px; }
+    </style>
+</head>
+<body>
+<h1>syntax-highlight-js tests</h1>
+<div id="fixture"></div>
+<script type="module">
+    import {teevi} from "../node_modules/teevi/src/teevi.js"
+    import "./TestSyntaxHighlight.js"
+    teevi.run()
+</script>
+</body>
+</html>
