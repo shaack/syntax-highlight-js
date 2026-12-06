@@ -16,6 +16,14 @@
     <h1>syntax-highlight-js</h1>
     <p class="lead">Minimal syntax highlighting without dependencies. One ES module, one small CSS file.</p>
     <p><a href="https://github.com/shaack/syntax-highlight-js">GitHub</a> · <a href="https://www.npmjs.com/package/syntax-highlight-js">npm</a> · <a href="./test/">Tests</a></p>
+    <div class="btn-group btn-group-sm" role="group" aria-label="Theme" id="theme-switch">
+        <input type="radio" class="btn-check" name="hl-theme" id="hl-theme-auto" value="auto" checked>
+        <label class="btn btn-outline-secondary" for="hl-theme-auto">Auto</label>
+        <input type="radio" class="btn-check" name="hl-theme" id="hl-theme-light" value="light">
+        <label class="btn btn-outline-secondary" for="hl-theme-light">Light</label>
+        <input type="radio" class="btn-check" name="hl-theme" id="hl-theme-dark" value="dark">
+        <label class="btn btn-outline-secondary" for="hl-theme-dark">Dark</label>
+    </div>
 
     <h2>Usage</h2>
     <pre><code class="language-html">&lt;link rel="stylesheet" href="./node_modules/syntax-highlight-js/src/syntax-highlight.css"/>
@@ -112,6 +120,9 @@ Some **bold** text and `inline code`, see [the docs](https://example.com).
 <script type="module">
     import {SyntaxHighlight} from "./src/SyntaxHighlight.js"
     SyntaxHighlight.highlightAll()
+    document.getElementById("theme-switch").addEventListener("change", (event) => {
+        document.documentElement.dataset.hlTheme = event.target.value
+    })
     document.getElementById("languages").textContent =
         Object.keys(SyntaxHighlight.languages).join(", ") + ". Aliases: " + Object.keys(SyntaxHighlight.aliases).join(", ") + "."
 </script>

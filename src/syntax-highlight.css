@@ -1,16 +1,22 @@
 /* syntax-highlight-js, https://github.com/shaack/syntax-highlight-js
-   Colors (Tomorrow Night) for SyntaxHighlight.js. Override the variables to theme it. */
+   Colors for SyntaxHighlight.js, Tomorrow (light) and Tomorrow Night (dark).
+   Theme: set data-hl-theme="auto|light|dark" on <html>, a container or the <pre>, default "auto"
+   follows the system setting. Override the variables to create your own theme. */
+[data-hl-theme="light"] { --hl-scheme: light; }
+[data-hl-theme="dark"] { --hl-scheme: dark; }
+[data-hl-theme="auto"] { --hl-scheme: light dark; }
 pre:has(> code[class*="language-"]) {
-    --hl-bg: #2d2d2d;
-    --hl-fg: #ccc;
-    --hl-comment: #999;
-    --hl-keyword: #cc99cd;
-    --hl-string: #7ec699;
-    --hl-number: #f08d49;
-    --hl-function: #6196cc;
-    --hl-class: #f8c555;
-    --hl-variable: #67cdcc;
-    --hl-tag: #e2777a;
+    color-scheme: var(--hl-scheme, light dark);
+    --hl-bg: light-dark(#f7f7f7, #2d2d2d);
+    --hl-fg: light-dark(#4d4d4c, #ccc);
+    --hl-comment: light-dark(#8e908c, #999);
+    --hl-keyword: light-dark(#8959a8, #cc99cd);
+    --hl-string: light-dark(#5f7a00, #7ec699);
+    --hl-number: light-dark(#c25e00, #f08d49);
+    --hl-function: light-dark(#4271ae, #6196cc);
+    --hl-class: light-dark(#a07800, #f8c555);
+    --hl-variable: light-dark(#3e999f, #67cdcc);
+    --hl-tag: light-dark(#c82829, #e2777a);
     background: var(--hl-bg);
     color: var(--hl-fg);
     padding: 1em;

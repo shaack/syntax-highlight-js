@@ -10,7 +10,8 @@ Minimal syntax highlighting without dependencies. One ES module of about 250 lin
 - Highlights JavaScript/TypeScript, JSON, HTML/XML, CSS/SCSS, PHP, Twig, Python, Bash, YAML, Markdown, SQL, NASM, config files (ini, toml, .env, nginx …) and C-like languages (Java, C, C#, Go, Rust, Swift, Kotlin …)
 - Embedded languages, like `<script>` and `<style>` in HTML or PHP in HTML
 - Unknown languages fall back to a generic highlighting
-- Themable with CSS variables, default theme is Tomorrow Night
+- Light and dark mode, follows the system setting by default
+- Themable with CSS variables, default themes are Tomorrow and Tomorrow Night
 - Extendable with own languages
 
 ## Installation
@@ -64,22 +65,38 @@ SyntaxHighlight.aliases.logfile = "log"
 
 Instead of a class, a rule can have a function that gets the match and returns HTML. With `SyntaxHighlight.tokenize(code, rules)` such a function can highlight parts of the match with other rules.
 
+## Light and dark mode
+
+By default the colors follow the system setting (`prefers-color-scheme`). To fix the mode, set `data-hl-theme` to `light`, `dark` or `auto` on `<html>`, on a container or on a single `<pre>`. The nearest attribute wins.
+
+```html
+<html data-hl-theme="dark">
+…
+<pre data-hl-theme="light"><code class="language-js">const answer = 42</code></pre>
+```
+
+The mode can also be switched at runtime:
+
+```javascript
+document.documentElement.dataset.hlTheme = "light"
+```
+
 ## Theming
 
-Override the CSS variables on `pre`:
+The colors are CSS variables on `pre`. Each one uses `light-dark()`, so a theme can define both modes or just one fixed color:
 
 ```css
 pre:has(> code[class*="language-"]) {
-    --hl-bg: #fafafa;
-    --hl-fg: #383a42;
-    --hl-comment: #a0a1a7;
-    --hl-keyword: #a626a4;
-    --hl-string: #50a14f;
-    --hl-number: #986801;
-    --hl-function: #4078f2;
-    --hl-class: #c18401;
-    --hl-variable: #0184bc;
-    --hl-tag: #e45649;
+    --hl-bg: light-dark(#fafafa, #282c34);
+    --hl-fg: light-dark(#383a42, #abb2bf);
+    --hl-comment: light-dark(#a0a1a7, #5c6370);
+    --hl-keyword: light-dark(#a626a4, #c678dd);
+    --hl-string: light-dark(#50a14f, #98c379);
+    --hl-number: light-dark(#986801, #d19a66);
+    --hl-function: light-dark(#4078f2, #61afef);
+    --hl-class: light-dark(#c18401, #e5c07b);
+    --hl-variable: light-dark(#0184bc, #56b6c2);
+    --hl-tag: light-dark(#e45649, #e06c75);
 }
 ```
 
